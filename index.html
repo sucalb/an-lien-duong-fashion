@@ -67,7 +67,7 @@ section{padding:110px 0}
 .about{background:var(--green-2)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .about-art{aspect-ratio:4/5;background:linear-gradient(160deg,var(--green-3),var(--green));display:grid;place-items:center}
-.about-art svg{width:70%}
+.about-art{overflow:hidden}.about-art img{width:100%;height:100%;object-fit:cover}
 .about h2{font-size:2rem;color:var(--gold-2);margin-bottom:18px}
 .about p{margin-bottom:16px;color:rgba(244,236,216,.85)}
 .stats{display:flex;gap:40px;margin-top:30px}
@@ -191,7 +191,7 @@ footer{border-top:1px solid rgba(201,168,92,.25);padding:34px 0;text-align:cente
 
 <section class="about" id="about">
   <div class="wrap about-grid">
-    <div class="about-art frame reveal"><svg viewBox="0 0 200 200"><use href="#lotus"/></svg></div>
+    <div class="about-art frame reveal"><img src="https://images.unsplash.com/photo-1722111627062-57cd2cda63df?w=800&h=1000&fit=crop&q=80" alt="Áo dài trắng bên hoa sen" loading="lazy"></div>
     <div class="reveal">
       <h2>Sen nở giữa bùn, vẫn giữ trọn thanh khiết</h2>
       <p>An Liên Đường (安蓮堂) – “ngôi nhà của hoa sen bình an” – ra đời từ tình yêu với vẻ đẹp cổ điển Á Đông và những đường nét truyền thống Việt.</p>
@@ -211,7 +211,6 @@ footer{border-top:1px solid rgba(201,168,92,.25);padding:34px 0;text-align:cente
     <div class="filters">
       <button class="on" data-f="all">Tất cả</button>
       <button data-f="aodai">Áo dài</button>
-      <button data-f="cophuc">Cổ phục</button>
       <button data-f="phukien">Phụ kiện</button>
     </div>
     <div class="grid" id="grid"></div>
@@ -242,19 +241,19 @@ footer{border-top:1px solid rgba(201,168,92,.25);padding:34px 0;text-align:cente
   </div>
 </section>
 
-<footer>© 2026 AN LIÊN ĐƯỜNG FASHION · 安蓮堂</footer>
+<footer>© 2026 AN LIÊN ĐƯỜNG FASHION · 安蓮堂<br><small>Ảnh minh hoạ: Unsplash</small></footer>
 
 <script>
-// Ảnh thật: bỏ file vào thư mục images/ rồi điền img:"images/ten-file.jpg"; chưa có img thì hiện hình minh hoạ.
+// shortcut: ảnh mẫu từ Unsplash (miễn phí) cho demo; thay bằng ảnh thật của shop: bỏ file vào thư mục images/ rồi điền img:"images/ten-file.jpg"; chưa có img thì hiện hình minh hoạ.
 const products = [
-  {n:"Áo dài Liên Hoa", d:"Lụa tơ tằm, thêu sen thủ công", c:"aodai", p:"1.850.000₫", t:"Mới", s:"aodai", col:"#1f5038", bg:"#1d4a33"},
-  {n:"Áo dài Nguyệt Hạ", d:"Gấm xanh rêu, viền chỉ vàng", c:"aodai", p:"2.200.000₫", s:"aodai", col:"#0f2f20", bg:"#2a4a35"},
-  {n:"Áo tấc Thủy Liên", d:"Cổ phục Việt, tay rộng", c:"cophuc", p:"2.450.000₫", t:"Bán chạy", s:"aodai", col:"#7a1c18", bg:"#2a1a14"},
-  {n:"Nhật Bình Kim Sen", d:"Nhật bình gấm, hoạ tiết mây", c:"cophuc", p:"2.900.000₫", s:"aodai", col:"#a3201c", bg:"#3a1512"},
-  {n:"Áo dài Sen Hồng", d:"Dáng suông, lụa mềm", c:"aodai", p:"1.350.000₫", s:"aodai", col:"#c98a7e", bg:"#1a3a2a"},
-  {n:"Khăn vấn An Liên", d:"Khăn vấn truyền thống", c:"phukien", p:"350.000₫", s:"lotus", bg:"#203828"},
-  {n:"Quạt lụa Liên Đường", d:"Quạt tròn vẽ tay", c:"phukien", p:"280.000₫", s:"fan", col:"#173d2a", bg:"#2b2414"},
-  {n:"Túi gấm Bình An", d:"Túi gấm thêu chữ 安", c:"phukien", p:"420.000₫", t:"Mới", s:"lotus", bg:"#1d4a33"}
+  {n:"Áo dài Liên Hoa", d:"Lụa tơ tằm trắng, dáng cổ điển", c:"aodai", p:"1.850.000₫", t:"Mới", img:"https://images.unsplash.com/photo-1722111008436-d2901ba1237d?w=600&h=800&fit=crop&q=80"},
+  {n:"Áo dài Nguyệt Hạ", d:"Nhung đen, điểm ngọc trai", c:"aodai", p:"2.200.000₫", t:"Bán chạy", img:"https://images.unsplash.com/photo-1675389017197-9ae63c2b2fe8?w=600&h=800&fit=crop&q=80"},
+  {n:"Áo dài Thủy Liên", d:"Lụa trắng, tà dài bay bổng", c:"aodai", p:"2.450.000₫", img:"https://images.unsplash.com/photo-1780468125967-cc155356d4be?w=600&h=800&fit=crop&q=80"},
+  {n:"Áo dài Hoạ Sen", d:"Lụa hồng phấn, vẽ tay hoạ tiết sen", c:"aodai", p:"2.650.000₫", img:"https://images.unsplash.com/photo-1633058851668-8b5b96d09736?w=600&h=800&fit=crop&q=80"},
+  {n:"Áo dài Xuân Liên", d:"Voan hồng, thêu hoa", c:"aodai", p:"1.950.000₫", img:"https://images.unsplash.com/photo-1765021562058-ea8feea3ae23?w=600&h=800&fit=crop&q=80"},
+  {n:"Áo dài Bạch Liên", d:"Lụa trắng ngà, cổ cao", c:"aodai", p:"1.750.000₫", img:"https://images.unsplash.com/photo-1761014219649-53955bfbfebe?w=600&h=800&fit=crop&q=80"},
+  {n:"Khăn choàng Hồng Liên", d:"Lụa đỏ son, choàng vai", c:"phukien", p:"450.000₫", t:"Mới", img:"https://images.unsplash.com/photo-1787588647858-1f8cac07462f?w=600&h=800&fit=crop&q=80"},
+  {n:"Quạt lụa Liên Đường", d:"Quạt xếp lụa, nan tre", c:"phukien", p:"280.000₫", img:"https://images.unsplash.com/photo-1705049316557-60cf23c139ca?w=600&h=800&fit=crop&q=80"}
 ];
 const grid = document.getElementById("grid");
 function render(f){
